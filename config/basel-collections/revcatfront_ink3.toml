@@ -217,7 +217,7 @@ contact = ""
 
 [[collections]]
 id = 1
-identifier = "cat:\"neosform!!Mediathek HGK!!Next Generation\""
+identifier = "cat:\"neosform!!Next Generation\""
 title = "Next Generation"
 url = "https://nextgeneration.hgk.fhnw.ch/"
 contact = "kommunikation.hgk@fhnw.ch"
@@ -230,6 +230,13 @@ url = "https://www.act-perform.net/"
 image = "act_klein.png"
 contact = "Marion Ritzmann, Hannah Weinberger"
 
+[[collections]]
+id = 11
+identifier = "cat:\"neosform!!Erinnerungsraum\""
+title = "Erinnerungsraum"
+url = "https://erinnerungsraum.in3.campusderkuenste.ch/"
+image = ""
+contact = "Eva Hauck"
 
 [[collections]]
 id = 4
@@ -270,6 +277,7 @@ title = "Incubator for Design Cultures"
 url = "https://mediathek.hgk.fhnw.ch/front/#/de/bestaende/37"
 image = ""
 contact = "Marianna Meyer"
+
 
 [[collections]]
 id = 16
