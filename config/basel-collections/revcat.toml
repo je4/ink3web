@@ -3,6 +3,7 @@ loglevel = "DEBUG"
 
 localaddr = "localhost:8443"
 externaladdr = "https://localhost:8443/graphql"
+syncjwtkey = "%%SYNC_KEY%%"
 
 [elasticsearch]
 # endpoint = ["http://localhost:9201", "http://localhost:9200"]
@@ -10,21 +11,16 @@ endpoint = ["https://elastic.med.campusderkuenste.ch/"]
 # endpoint = ["https://b.elastic.med.campusderkuenste.ch/"]
 index = "fhnw_ink"
 apikey = "%%ELASTIC_API_KEY%%"
-[elasticsearch.roleweights]
-"author" = 3.0
-"artist" = 2.5
-"director" = 2.5
-"performer" = 2.5
-"composer" = 2.5
-"Composer" = 2.5
-"camera" = 2.0
-"editor" = 1.5
-"creator" = 2.0
-"contributor" = 1.2
-"translator" = 1.1
-[elasticsearch.fieldweights]
-"title" = 4.0
-"persons.name" = 4.0
+
+[client.performance]
+apikey = "%%PERFORMANCE_APIKEY%%"
+groups = ["global/guest"]
+jwtkey = "%%JWTKEY%%" # ":Xf/#|IKYrDsNi4]LN*o(W7;:"
+jwtmaxage = "10m"
+addedboost = true
+[client.performance.searchweights]
+"title" = 3.0
+"persons.name" = 5.0
 "collectiontitle" = 2.0
 "series" = 2.0
 "tags" = 2.0
@@ -33,17 +29,21 @@ apikey = "%%ELASTIC_API_KEY%%"
 "notes.title" = 1.2
 "notes.note" = 1.0
 "media.*.fulltext" = 1.0
-
-
-[[client]]
-name = "performance"
-apikey = "%%PERFORMANCE_APIKEY%%"
-groups = ["global/guest"]
-jwtkey = "%%JWTKEY%%" # ":Xf/#|IKYrDsNi4]LN*o(W7;:"
-jwtalg = ["HS256","HS384","HS512"]
-jwtmaxage = "10m"
-[[client.and]]
-[[client.or]]
+[client.performance.fieldweights.type]
+"performance" = 3.0
+"Performance" = 3.0
+[client.performance.fieldweights."[persons].role"]
+"artist" = 6.0
+"performer" = 6.0
+"director" = 1.5
+"author" = 4.0
+"eventcurator" = 2.0
+"contributor" = 2.0
+[client.performance.andboostweights]
+"title" = 3.0
+"persons.name" = 10.0
+[[client.performance.and]]
+[[client.performance.and.or]]
 field = "category.keyword"
 values = [
     "zotero2!!PCB_Basel",
@@ -62,16 +62,15 @@ values = [
     "zotero2!!Perf en Bref",
     "zotero2!!Werke!!Hochschule für Musik!!Motet Cycles"
 ]
-[client.roleweights]
-"artist" = 4.0
-"performer" = 4.0
-"director" = 1.5
-"author" = 4.0
-"eventcurator" = 2.0
-"contributor" = 2.0
-[client.fieldweights]
-"title" = 4.0
-"persons.name" = 4.0
+
+[client.ink]
+apikey = "%%INK_APIKEY%%"
+groups = ["global/guest"]
+jwtkey = "%%JWTKEY%%" # ":Xf/#|IKYrDsNi4]LN*o(W7;:"
+jwtmaxage = "10m"
+[client.ink.searchweights]
+"title" = 3.0
+"persons.name" = 5.0
 "collectiontitle" = 2.0
 "series" = 2.0
 "tags" = 2.0
@@ -80,29 +79,9 @@ values = [
 "notes.title" = 1.2
 "notes.note" = 1.0
 "media.*.fulltext" = 1.0
-
-
-[[client]]
-name = "ink"
-apikey = "%%INK_APIKEY%%"
-groups = ["global/guest"]
-jwtkey = "%%JWTKEY%%" # ":Xf/#|IKYrDsNi4]LN*o(W7;:"
-jwtalg = ["HS256","HS384","HS512"]
-jwtmaxage = "10m"
-[client.roleweights]
+[client.ink.fieldweights."[persons].role"]
 "author" = 4.0
 "editor" = 2.0
 "creator" = 2.0
 "translator" = 1.5
 "contributor" = 1.2
-[client.fieldweights]
-"title" = 5.0
-"persons.name" = 4.0
-"collectiontitle" = 2.0
-"series" = 2.0
-"tags" = 2.0
-"category" = 1.5
-"abstract" = 1.1
-"notes.title" = 1.2
-"notes.note" = 1.0
-"media.*.fulltext" = 1.0
