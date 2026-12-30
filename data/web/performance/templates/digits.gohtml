@@ -1,0 +1,3 @@
+{{- range $digit := digits .Count }}
+<img class="number" style="height: {{ $.Height }}px;" src="{{ printf "%sstatic/img/%s.png" $.Root (runeString $digit) }}" alt=""/>
+{{- end }}

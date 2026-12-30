@@ -155,9 +155,16 @@ audio + .vjs-poster img {
   z-index: 1500;
 }
 
-.bd-mode-toggle .dropdown-menu .active .bi {
-  display: block !important;
+.csp-nav-link {
+  padding: 3px 6px;
+  height: 34px;
 }
+
+.csp-facet-btn {
+  margin: 1px;
+  padding: 1px 4px;
+}
+
 .bd-mode-toggle .dropdown-menu .active .bi {
   display: block !important;
 }

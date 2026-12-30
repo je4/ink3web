@@ -1,0 +1,20 @@
+{{- $queryBase := "" }}
+{{- if ne .Params "" }}{{ $queryBase = printf "%s&" .Params }}{{ end }}
+{{- if .UseKI }}{{ $queryBase = printf "%ski&" $queryBase }}{{ end }}
+{{- if .IsExhibition }}{{ $queryBase = printf "%sexhibition&" $queryBase }}{{ end }}
+<nav class="navbar">
+    <a href="?{{ $queryBase }}cursor={{ toURL .PageInfo.StartCursor }}" class="{{ if not .PageInfo.HasPreviousPage }}disabled {{ end }}btn noborder">
+        <img class="ki" src="{{ .Root }}static/img/prev2.png" width="36" alt="{{ localize "back" .Lang }}">
+    </a>
+    <span>
+        {{- if .UseKI }}<img alt="KI search" class="ki" width="28" src="{{ .Root }}static/img/ki2.png">&nbsp;{{ end -}}
+        {{ localize "founditems" .Lang }}:
+        {{- if .UseDigits }}
+            {{ template "digits.gohtml" (dict "Root" .Root "Count" .TotalCount "Height" 25) }}
+        {{- else }} {{ .TotalCount }}{{ end }}
+        {{- if .UseKI }}&nbsp;<img alt="KI search" class="ki" width="28" src="{{ .Root }}static/img/ki2.png">{{ end -}}
+    </span>
+    <a href="?{{ $queryBase }}cursor={{ toURL .PageInfo.EndCursor }}" class="{{ if not .PageInfo.HasNextPage }}disabled {{ end }}btn noborder">
+        <img class="ki flipvertical" src="{{ .Root }}static/img/prev2.png" width="36" alt="{{ localize "next" .Lang }}">
+    </a>
+</nav>

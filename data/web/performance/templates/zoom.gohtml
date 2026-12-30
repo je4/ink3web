@@ -14,19 +14,6 @@
 <div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentLabel" aria-hidden="true">
     <div class="modal-dialog modal-fullscreen-lg-down" >
         <div class="modal-content" style="height: 90vh;">
-            <!--
-            <div class="modal-header" data-bs-dismiss="modal">
-                <nav class="maincolor navbar w-100">
-                    <div class="container-fluid">
-                        <img class="object-fit-scale csp-brand-image" style="max-width: 480px;" src="{{ $root }}static/img/title_{{ $lang }}_1024x117.png" alt="Title: {{ localize "title" $lang }}" />
-                        <ul class="pagination">
-                            <li class=" page-item"><button type="button" class="ms-4 btn-close" data-bs-dismiss="modal" aria-label="Close"></button></li>
-                        </ul>
-
-                    </div>
-                </nav>
-            </div>
-            -->
             <div class="modal-body">
                 <iframe style="width: 100%;height: 97%;" src=""></iframe>
             </div>
@@ -47,103 +34,73 @@
 <script src="{{ $root }}static/bootstrap/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 <script src="{{ $root }}static/openseadragon/openseadragon.min.js" crossorigin="anonymous"></script>
 <script type="text/javascript">
+    async function doClick(event) {
+        const viewportPoint = viewer.viewport.pointFromPixel(event.position);
+        const imagePoint = viewer.viewport.viewportToImageCoordinates(viewportPoint);
+        const url = "{{ $root }}zoom/signature/" + Math.round(imagePoint.x) + "/" + Math.round(imagePoint.y);
 
-    function isTouchDevice() {
-        return (('ontouchstart' in window) ||
-            ((typeof navigator.maxTouchPoints !== 'undefined') && (navigator.maxTouchPoints > 0)) ||
-            ((typeof navigator.msTouchPoints !== 'undefined') && (navigator.msMaxTouchPoints > 0)));
-    }
-
-    function doClick(event) {
-        // The canvas-click event gives us a position in web coordinates.
-        let webPoint = event.position;
-
-        // Convert that to viewport coordinates, the lingua franca of OpenSeadragon coordinates.
-        let viewportPoint = viewer.viewport.pointFromPixel(webPoint);
-
-        // Convert from viewport coordinates to image coordinates.
-        let imagePoint = viewer.viewport.viewportToImageCoordinates(viewportPoint);
-
-        // Show the results.
-        console.log(webPoint.toString(), viewportPoint.toString(), imagePoint.toString());
-
-        let xhr = new XMLHttpRequest();
-        let url = "{{ $root }}zoom/signature/" + Math.round(imagePoint.x) + "/" + Math.round(imagePoint.y);
-        xhr.open("GET", url, true);
-        xhr.setRequestHeader("Content-Type", "application/json");
-        xhr.onreadystatechange = function () {
-            if (xhr.readyState === 4 && xhr.status === 200) {
-                let json = JSON.parse(xhr.responseText);
-                if (json == null) return;
-                let signature = json;
-                console.log("Signature: "+signature)
-                if( signature === "" ) return
-                documenttitle = signature
-                documenturl = "{{ $root }}detail/"+signature+"/{{ .Lang }}?iframe" {{ if .Exhibition }}+"&exhibition"{{ end }}
-                documentModal.show();
+        try {
+            const response = await fetch(url, {
+                headers: { "Content-Type": "application/json" },
+            });
+            if (!response.ok) {
+                return;
             }
+            const signature = await response.json();
+            if (!signature) {
+                return;
+            }
+            documenturl = "{{ $root }}detail/" + signature + "/{{ .Lang }}?iframe"{{ if .Exhibition }} + "&exhibition"{{ end }};
+            documentModal.show();
+        } catch (err) {
+            console.error("Failed to fetch signature:", err);
         }
-        xhr.send(null);
     }
 
-    let touchDevice = isTouchDevice()
-    let documenturl = ""
-    let documenttitle = ""
+    let documenturl = "";
 
-    let documentModal = new bootstrap.Modal(document.getElementById('documentModal'), null)
-    let documentModalElem = document.getElementById('documentModal')
-    //let modalTitle = document.getElementById('documentModal').querySelector('.modal-title')
-    let modalBodyIFrame = document.getElementById('documentModal').querySelector('.modal-body iframe')
-    documentModalElem.addEventListener('show.bs.modal', function (event) {
-        // If necessary, you could initiate an AJAX request here
-        // and then do the updating in a callback.
-        //
-        // Update the modal's content.
+    const documentModalElem = document.getElementById('documentModal');
+    const documentModal = new bootstrap.Modal(documentModalElem, null);
+    const modalBodyIFrame = documentModalElem.querySelector('.modal-body iframe');
 
-        //modalTitle.textContent = documenttitle
-        modalBodyIFrame.src = documenturl
+    documentModalElem.addEventListener('show.bs.modal', () => {
+        modalBodyIFrame.src = documenturl;
     });
-    /*
-    documentModalElem.onclick = function () {
-        documentModalElem.style.display = "none";
-    }
-    */
-    documentModalElem.addEventListener('hidden.bs.modal', function (event) {
-        modalBodyIFrame.src = ""
-    })
-    var viewer = OpenSeadragon({
+    documentModalElem.addEventListener('hidden.bs.modal', () => {
+        modalBodyIFrame.src = "";
+    });
+
+    const viewer = OpenSeadragon({
         id: "collage",
         showNavigator: true,
         prefixUrl: "{{ $root | toJSStr }}static/openseadragon/images/",
         tileSources: "{{ $root }}data/collage/collage.dzi",
-        //defaultZoomLevel: 5,
     });
-    let parent = document.getElementById('collage');
-    let height = parent.offsetHeight;
-    let width = parent.offsetWidth;
-//    console.log("Size: "+width+"/"+height)
-    let os = document.getElementsByClassName('openseadragon-container')[0];
-    os.style.height = height+"px";
-    os.style.width = width+"px";
+
+    function resizeViewer() {
+        const parent = document.getElementById('collage');
+        const os = document.getElementsByClassName('openseadragon-container')[0];
+        if (!parent || !os) {
+            return;
+        }
+        os.style.height = parent.offsetHeight + "px";
+        os.style.width = parent.offsetWidth + "px";
+    }
+
+    resizeViewer();
 
     viewer.gestureSettingsMouse.clickToZoom = false;
-    viewer.addHandler('open', function() {
+    viewer.addHandler('open', () => {
         viewer.viewport.zoomTo(3, null, true);
     });
-
-    viewer.addHandler('canvas-click', function(event) {
-        if (!event.quick) return
-        doClick(event)
+    viewer.addHandler('canvas-click', (event) => {
+        if (!event.quick) {
+            return;
+        }
+        doClick(event);
     });
 
-    addEventListener("resize", (event) => {
-        let parent = document.getElementById('collage');
-        let height = parent.offsetHeight;
-        let width = parent.offsetWidth;
-        let os = document.getElementsByClassName('openseadragon-container')[0];
-        os.style.height = height+"px";
-        os.style.width = width+"px";
-    });
+    window.addEventListener("resize", resizeViewer);
 </script>
 </body>
 </html>

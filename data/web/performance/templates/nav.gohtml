@@ -3,6 +3,7 @@
 {{- $searchAddr := .SearchAddr }}
 {{- $lang := .Lang }}
 {{- $page := .Page }}
+{{- $params := .Params }}
 
 {{- if (ne name "index.gohtml") }}
 <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
@@ -61,25 +62,18 @@
         <a class="navbar-brand me-auto"{{ if not $isExhibition }} href="{{ $searchAddr }}/{{ $lang }}"{{ end }}><img class="object-fit-scale{{ if (ne name "index.gohtml")  }} csp-brand-image{{ end }}" style="max-width: 480px; max-height: 45px;" src="{{ $root }}static/img/title_{{ $lang }}_1024x117.png" alt="Title: {{ localize "title" $lang }}" /></a>
         {{- if and (not $isExhibition) (ne $page "") }}
         <ul class="pagination">
-            <li class="page-item"><a style="padding: 3px 6px 3px 6px; height: 34px;" class="noborder page-link{{if eq $page "grid" }} active{{ end }}" href="{{ $root }}grid/{{ $lang }}{{ if ne .Params "" }}?{{ .Params }}{{ end }}"><i class="bi bi bi-grid-3x3-gap-fill"></i></a></li>
-            <li class="page-item"><a style="padding: 3px 6px 3px 6px; height: 34px;" class="noborder page-link{{if eq $page "table" }} active{{ end }}" href="{{ $root }}table/{{ $lang }}{{ if ne .Params "" }}?{{ .Params }}{{ end }}"><i class="bi bi bi-list-columns-reverse"></i></a></li>
-            <!-- li class="page-item"><a style="padding: 3px 6px 3px 6px; height: 34px;" class="noborder page-link{{if eq $page "list" }} active{{ end }}" href="{{ $root }}list/{{ $lang }}{{ if ne .Params "" }}?{{ .Params }}{{ end }}"><i class="bi bi bi-list-ul"></i></a></li -->
-            <li class="page-item"><a style="padding: 3px 6px 3px 6px; height: 34px;" class="noborder page-link{{if eq $page "zoom" }} active{{ end }}" href="{{ $root }}zoom/{{ $lang }}{{ if ne .Params "" }}?{{ .Params }}{{ end }}"><i class="bi bi bi-grid-3x3"></i></a></li>
-            <!-- li class="page-item"><a style="padding: 3px 6px 3px 6px; height: 34px;" class="noborder page-link{{if eq $page "salon" }} active{{ end }}" href="{{ $root }}salon/{{ $lang }}{{ if ne .Params "" }}?{{ .Params }}{{ end }}"><img class="number" style="height: 28px;" src="{{ $root }}static/img/sdmllogo.png" /></a></li -->
+            {{- range $v := list (dict "page" "grid" "icon" "bi-grid-3x3-gap-fill") (dict "page" "table" "icon" "bi-list-columns-reverse") (dict "page" "zoom" "icon" "bi-grid-3x3") }}
+            <li class="page-item"><a class="csp-nav-link noborder page-link{{ if eq $page $v.page }} active{{ end }}" href="{{ $root }}{{ $v.page }}/{{ $lang }}{{ if ne $params "" }}?{{ $params }}{{ end }}"><i class="bi {{ $v.icon }}"></i></a></li>
+            {{- end }}
         </ul>&nbsp;{{ end }}<ul class="pagination">
-        <!-- li class="page-item"><div style="padding: 3px 6px 3px 6px; height: 34px; background-color: inherit;" class="noborder page-link">&nbsp;</div></li -->
-            <li class="page-item"><a style="padding: 3px 6px 3px 6px; height: 34px;" class="noborder page-link{{if eq $lang "de" }} active{{ end }}" href="de{{ if ne .Params "" }}?{{ .Params }}{{ end }}"><img class="number" style="height: 28px;" src="{{ $root }}static/img/de.png" /></a></li>
-            <li class="page-item"><a style="padding: 3px 6px 3px 6px; height: 34px;" class="noborder page-link{{if eq $lang "en" }} active{{ end }}" href="en{{ if ne .Params "" }}?{{ .Params }}{{ end }}"><img class="number" style="height: 28px;" src="{{ $root }}static/img/en.png" /></a></li>
-            <li class="page-item"><a style="padding: 3px 6px 3px 6px; height: 34px;" class="noborder page-link{{if eq $lang "it" }} active{{ end }}" href="it{{ if ne .Params "" }}?{{ .Params }}{{ end }}"><img class="number" style="height: 28px;" src="{{ $root }}static/img/it.png" /></a></li>
-            <li class="page-item"><a style="padding: 3px 6px 3px 6px; height: 34px;" class="noborder page-link{{if eq $lang "fr" }} active{{ end }}" href="fr{{ if ne .Params "" }}?{{ .Params }}{{ end }}"><img class="number" style="height: 28px;" src="{{ $root }}static/img/fr.png" /></a></li>
+            {{- range $l := list "de" "en" "it" "fr" }}
+            <li class="page-item"><a class="csp-nav-link noborder page-link{{ if eq $lang $l }} active{{ end }}" href="{{ $l }}{{ if ne $params "" }}?{{ $params }}{{ end }}"><img class="number" style="height: 28px;" src="{{ $root }}static/img/{{ $l }}.png" alt="{{ $l }}" /></a></li>
+            {{- end }}
         </ul>
         <ul class="pagination">
                 <li>{{ if .User.IsLoggedIn }}
                     <div class="dropdown">
-                        <button style="padding: 3px 6px 3px 6px; height: 34px;" class="btn btn-secondary btn-sm dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
-                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
-                                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
-                            </svg></button>
+                        <button class="csp-nav-link btn btn-secondary btn-sm dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-person-circle"></i></button>
                         <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton1">
                             <div style="width: 320px;" class="ms-2 me-2">
                                 <h3 class="card-title mb-0">{{ .User.FirstName }} {{ .User.LastName }}</h3>
@@ -101,10 +95,7 @@
                         </div>
                     </div>
                     {{ else }}
-                <a style="padding: 3px 6px 3px 6px; height: 34px;" class="noborder page-link" href="{{.LoginURL}}?callback={{print .Self "?token=_JWT_"}}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-arrow-in-right" viewBox="0 0 16 16">
-                        <path fill-rule="evenodd" d="M6 3.5a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-2a.5.5 0 0 0-1 0v2A1.5 1.5 0 0 0 6.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-8A1.5 1.5 0 0 0 5 3.5v2a.5.5 0 0 0 1 0z"/>
-                        <path fill-rule="evenodd" d="M11.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H1.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"/>
-                    </svg></a>
+                <a class="csp-nav-link noborder page-link" href="{{.LoginURL}}?callback={{print .Self "?token=_JWT_"}}"><i class="bi bi-box-arrow-in-right"></i></a>
                 {{ end }}</li>
         </ul>
     </div>

@@ -24,48 +24,24 @@
                         <div class="input-group">
                             <input onkeyup="if (event.key === 'Enter') search('{{ $searchBase }}')" style="background-color: rgba(156, 156, 181, 0.7);" id="search" class="form-control w-auto longborderblack" type="search" placeholder="{{ localize "searchtext" $lang }}" aria-label="{{ localize "search" $lang }}">&nbsp;
                         </div>
-                        <button onclick="search('{{ $searchBase }}')" class="btn noborder" type="submit"><img alt="KI search" class="" width=28 src="{{ $root }}static/img/lupe_black.png"></button>
-                        <button onclick="search('{{ $searchBase }}', '', false, true)" class="btn noborder" type="submit"><img class="" width=28 src="{{ $root }}static/img/ki2_black.png"></button>
+                        <button onclick="search('{{ $searchBase }}')" class="btn noborder" type="submit"><img alt="{{ localize "search" $lang }}" width="28" src="{{ $root }}static/img/lupe_black.png"></button>
+                        <button onclick="search('{{ $searchBase }}', '', false, true)" class="btn noborder" type="submit"><img alt="KI search" width="28" src="{{ $root }}static/img/ki2_black.png"></button>
                     </div>
                 </div>
                 <div class="container mt-5">
                     {{- range $key, $coll := .Collections }}
                         <span class="me-3">
-                        <button style="margin: 1px; padding: 1px 4px 1px 4px;" onclick="this.setAttribute('selected', 'true');search('{{ $searchBase }}', '', false, false)" type="button" class="noborder btn btn-csp collectionButton" value="{{ $coll.Id }}" selected="false">
+                        <button onclick="this.setAttribute('selected', 'true');search('{{ $searchBase }}', '', false, false)" type="button" class="csp-facet-btn noborder btn btn-csp collectionButton" value="{{ $coll.Id }}" selected="false">
                             {{ $coll.Title }}
-                        {{- $ds := digits $coll.Count }}
-                        {{- range $digit := $ds }}
-                            <img class="number" style="height:30px;" src="{{ printf "%sstatic/img/%s.png" $root (runeString $digit) }}"/>
-                        {{- end }}
+                            {{ template "digits.gohtml" (dict "Root" $root "Count" $coll.Count "Height" 30) }}
                         </button>
                         </span>
                     {{ end }}
-
-                    <!--
-                    <table class="table">
-                        <tbody>
-                        {{- range $key, $coll := .Collections }}
-                            <tr>
-                                <td>
-                                    <div class="form-check">
-                                        <input name="collection_{{ $coll.Id }}" value="{{ $coll.Id }}" class="collectionCheck form-check-input pborder" type="checkbox" id="collSwitch_{{ $key }}">
-                                        <label class="form-check-label" for="collSwitch_{{ $key }}">{{ $coll.Title }}</label>
-                                    </div>
-                                </td>
-                                <td>
-                                    <a style="white-space: nowrap;" href="{{ $coll.Url }}" target="_blank" type="button" class="btn btn-sm pborder"><span class="bi-box-arrow-up-right"></span>&nbsp{{ localize "collection" $lang }}</a>
-                                </td>
-                            </tr>
-                    {{- end }} 
-                        </tbody>
-                    </table>
-                    -->
                 </div>
 
         </div>
 
         <div class="px-4 py-1 text-center">
-            <!-- h1 class="display-5 fw-bold text-body-emphasis">Centered hero</h1 -->
             <div class="col-lg-8 mx-auto">
                 <p class="lead mb-4 text-black fw-medium rounded-2" style="background-color: rgba(156, 156, 181, 0.7);">
                     {{- if eq $lang "en" }}
