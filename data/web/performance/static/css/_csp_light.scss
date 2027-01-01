@@ -96,4 +96,9 @@ body {
     border-color: var(--bs-dark);
   }
 
+  .search-spinner-overlay {
+    --csp-spinner-bg: rgba(232, 237, 241, 0.68);
+    --csp-spinner-color: #1a1d20;
+  }
+
 }

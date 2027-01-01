@@ -1,6 +1,42 @@
 const removePrefix = (value, prefix) =>
     value.startsWith(prefix) ? value.slice(prefix.length) : value;
 
+function showSearchSpinner() {
+    const spinner = document.getElementById("searchSpinner");
+    if (!spinner) {
+        return;
+    }
+    spinner.hidden = false;
+    void spinner.offsetWidth;
+    spinner.classList.add("is-visible");
+}
+
+function hideSearchSpinner() {
+    const spinner = document.getElementById("searchSpinner");
+    if (!spinner) {
+        return;
+    }
+    spinner.classList.remove("is-visible");
+    spinner.hidden = true;
+}
+
+window.addEventListener("pageshow", hideSearchSpinner);
+
+document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+    }
+    const link = event.target.closest("a.search-page-link");
+    if (!link || link.classList.contains("disabled") || !link.href) {
+        return;
+    }
+    event.preventDefault();
+    showSearchSpinner();
+    const target = link.href;
+    window.requestAnimationFrame(() => {
+        window.location.href = target;
+    });
+});
 
 function search(url, cursor, exhibition, ki, sortField, sortOrder) {
     let search = document.getElementById("search").value;
@@ -59,5 +95,9 @@ function search(url, cursor, exhibition, ki, sortField, sortOrder) {
             params.set("sortOrder", sortOrder);
         }
     }
-    window.location.href = url + "?" + params.toString();
+    showSearchSpinner();
+    const target = url + "?" + params.toString();
+    window.requestAnimationFrame(() => {
+        window.location.href = target;
+    });
 }

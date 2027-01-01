@@ -104,6 +104,10 @@
 [data-bs-theme=dark] .longborder:checked {
   background-color: var(--bs-form-check-bg);
 }
+[data-bs-theme=dark] .search-spinner-overlay {
+  --csp-spinner-bg: rgba(33, 37, 41, 0.65);
+  --csp-spinner-color: #f0f2f4;
+}
 
 /* @media not (prefers-color-scheme: dark) { */
 [data-bs-theme=light] body {
@@ -189,6 +193,10 @@
 [data-bs-theme=light] .longborder:checked {
   background-color: var(--bs-dark);
   border-color: var(--bs-dark);
+}
+[data-bs-theme=light] .search-spinner-overlay {
+  --csp-spinner-bg: rgba(232, 237, 241, 0.68);
+  --csp-spinner-color: #1a1d20;
 }
 
 :root {
@@ -351,6 +359,74 @@ audio + .vjs-poster img {
 
 .bd-mode-toggle .dropdown-menu .active .bi {
   display: block !important;
+}
+
+.search-spinner-overlay {
+  --csp-spinner-bg: rgba(232, 237, 241, 0.68);
+  --csp-spinner-color: #1a1d20;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--csp-spinner-bg);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.search-spinner-overlay[hidden] {
+  display: none !important;
+}
+
+.search-spinner-overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.search-spinner {
+  width: 72px;
+  height: 72px;
+  color: var(--csp-spinner-color);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
+}
+
+.search-spinner-outer {
+  transform-origin: 40px 40px;
+  animation: csp-spinner-rotate 1.4s linear infinite;
+}
+
+.search-spinner-inner {
+  transform-origin: 40px 40px;
+  animation: csp-spinner-rotate-reverse 2.2s linear infinite;
+}
+
+@keyframes csp-spinner-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes csp-spinner-rotate-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-spinner-outer,
+  .search-spinner-inner {
+    animation-duration: 4s;
+  }
 }
 
 /*# sourceMappingURL=csp.css.map */
