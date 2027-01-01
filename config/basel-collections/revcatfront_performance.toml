@@ -19,6 +19,7 @@ jwtkey = "iox6poi24ajoai36fjoaej2fe4aoij" # ":Xf/#|IKYrDsNi4]LN*o(W7;:"
 jwtalg = "HS512"
 
 fieldmapping.author = "[persons].name.keyword"
+fieldmapping.collection = "collectiontitle"
 
 openaiapikey = "%%OPENAI_API_KEY%%"
 

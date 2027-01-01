@@ -43,7 +43,7 @@ jwtkey = "%%JWTKEY%%" # ":Xf/#|IKYrDsNi4]LN*o(W7;:"
 jwtalg = ["HS256","HS384","HS512"]
 jwtmaxage = "10m"
 [[client.and]]
-[[client.or]]
+[[client.and.or]]
 field = "category.keyword"
 values = [
     "zotero2!!PCB_Basel",
@@ -60,7 +60,11 @@ values = [
     "zotero2!!Interviews Archiv Performativ",
     "zotero2!!Performance Art",
     "zotero2!!Perf en Bref",
-    "zotero2!!Werke!!Hochschule für Musik!!Motet Cycles"
+    "zotero2!!Werke!!Hochschule für Musik!!Motet Cycles",
+    "zotero2!!migma",
+    "zotero2!!Dokumentation Archiv Performativ",
+    "zotero2!!Monos",
+    "zotero2!!PPP-ProgrPerformancePlattform"
 ]
 [client.roleweights]
 "artist" = 4.0
