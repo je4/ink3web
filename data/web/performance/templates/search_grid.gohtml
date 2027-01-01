@@ -96,7 +96,7 @@
                                                     </td>
                                                     <td>
                                                         {{- if ne (ptrString $edge.Edge.Base.CollectionTitle) "" }}
-                                                            <div>{{ ptrString $edge.Edge.Base.CollectionTitle }}</div>
+                                                            <div class="small">{{ ptrString $edge.Edge.Base.CollectionTitle }}</div>
                                                         {{- end }}
                                                     </td>
                                                     <td>
@@ -136,7 +136,7 @@
                                                     <div class="card-body">
                                                         <h5 class="card-title"><small class="">{{ $edge.Edge.Base.Signature }}</small><br/>{{$edge.Title.String}}{{ if ne $edge.Date "" }} ({{ $edge.Date }}){{ end }}</h5>
                                                         {{- if ne (ptrString $edge.Edge.Base.CollectionTitle) "" }}
-                                                        <div class="p-0 m-0 text-body-secondary">{{ ptrString $edge.Edge.Base.CollectionTitle }}</div>
+                                                        <div class="p-0 m-0 text-body-secondary small">{{ ptrString $edge.Edge.Base.CollectionTitle }}</div>
                                                         {{- end }}
                                                         <p class="card-text">
                                                             <div class="p-0 m-0">
@@ -184,7 +184,7 @@
                                                     <p class="card-title">
                                                         <b>{{$edge.Title.String}}</b>{{ if ne $edge.Date "" }} ({{ $edge.Date }}){{ end }}<br />
                                                         {{- if ne $edge.Persons "" }}{{ $edge.Persons }}<br />{{ end }}
-                                                        {{- if ne (ptrString $edge.Edge.Base.CollectionTitle) "" }}{{ ptrString $edge.Edge.Base.CollectionTitle }}<br />{{ end }}
+                                                        {{- if ne (ptrString $edge.Edge.Base.CollectionTitle) "" }}<small>{{ ptrString $edge.Edge.Base.CollectionTitle }}</small><br />{{ end }}
                                                         {{- range $mc := $edge.Edge.Base.MediaCount }}
                                                             {{ if eq $mc.Type "video" }}<i class="bi bi-camera-video"></i>{{ end }}
                                                             {{ if eq $mc.Type "audio" }}<i class="bi bi-soundwave"></i>{{ end }}
